@@ -63,3 +63,27 @@ choose(".portraits", spiders, (name, description) => {
   power.querySelector("strong").textContent = name;
   power.lastChild.textContent = " " + description;
 });
+
+const trailerLink = document.querySelector(".trailer-link");
+const trailer = document.querySelector(".trailer");
+const video = trailer.querySelector("video");
+if (trailer.showModal && video.canPlayType("video/mp4")) {
+  trailerLink.setAttribute("aria-haspopup", "dialog");
+  trailerLink.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    trailer.showModal();
+    video.play().catch(() => {
+      // Native controls remain available if the device requires another tap.
+    });
+  });
+  trailer.querySelector("button").addEventListener("click", () => trailer.close());
+  trailer.addEventListener("click", (event) => {
+    if (event.target === trailer) trailer.close();
+  });
+  trailer.addEventListener("close", () => {
+    video.pause();
+    video.currentTime = 0;
+  });
+  window.addEventListener("pagehide", () => video.pause());
+}
