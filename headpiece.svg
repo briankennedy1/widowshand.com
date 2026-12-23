@@ -1,0 +1,8 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 196 28' stroke='#16100c' stroke-width='1.5' stroke-linejoin='round'>
+    <g id='half'><path fill='#f5bb3f' d='M1 14H36Q70 14 89 9L94 16Q55 16 1 14Z'/>
+    <path fill='#064a2d' d='M91 14C83 14 77 20 67 20C58 20 54 12 57 7C60 1 69 3 68 9C67 13 62 11 63 8C58 17 73 16 78 14Q72 15 69 9Q78 11 73 3Q84 7 91 14Z'/>
+    <path fill='#67ac30' stroke='none' d='M82 12Q61 24 58 11Q61 21 82 12'/><path fill='#16100c' d='M94 14Q87 17 85 24L80 20L75 23Q76 17 94 14Z'/>
+    <path fill='#f7c344' d='M37 14L44 10L51 14L44 18Z'/></g>
+    <use href='#half' transform='translate(196) scale(-1 1)'/>
+    <path fill='#ffca48' d='M98 1Q102 10 110 14Q102 18 98 27Q94 18 86 14Q94 10 98 1Z'/>
+    <path fill='#cf121b' d='M98 7L103 14L98 21L93 14Z'/></svg>
