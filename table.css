@@ -322,79 +322,73 @@ nav a:hover {
   width: 100%;
   color: #ffd273;
 }
+/* Match the game's menu cards. Only the position of each card changes in the fan. */
 .card {
   position: absolute;
-  left: 33.5%;
-  top: 13%;
-  width: 33%;
-  aspect-ratio: 564/792;
-  border-radius: 2.2cqw;
-  transform-origin: 50% 113%;
-  background: linear-gradient(105deg, #fffdf5, #ffedc4);
-  border: 0.22cqw solid #261704;
+  left: 32.75%;
+  top: 18.5%;
+  width: 34.5%;
+  aspect-ratio: 5/7;
+  container-type: inline-size;
+  border-radius: 8% / 6%;
+  background:
+    url(paper.svg),
+    linear-gradient(116deg, #fffef6, #fff2d8 77%, #e7ca91);
   box-shadow:
-    inset 0 0 0 0.5cqw #ffe7ad,
-    inset 0 0 0 0.7cqw #b5893e,
-    -0.4cqw 0.65cqw 1.1cqw #120b0460,
-    0 0.25cqw #bc8f43;
-  overflow: hidden;
-}
-.card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url(paper.svg);
-  opacity: 0.58;
+    inset 0 0 0 0.22cqw #fff7dd,
+    inset 0 0 0 0.36cqw #c3a46d,
+    inset 0 0 0 0.85cqw #fff7e1,
+    inset 0 0 0 1.02cqw #ba914480,
+    0 0.35cqw #b29360,
+    0 1cqw 2.3cqw #0007,
+    -0.55cqw 0.4cqw 0.85cqw #2810002e;
 }
 .king {
-  transform: rotate(-19.5deg) translate(-15.6cqw, -1cqw);
-  color: #075233;
+  transform: translate(-25.8cqw, 2cqw) rotate(-16deg);
+  color: #056239;
 }
 .queen {
-  transform: rotate(-1.5deg) translateY(-2cqw);
-  color: #be141e;
+  transform: translate(-0.85cqw, -4cqw);
+  color: #b30818;
 }
 .ace {
-  transform: rotate(16.5deg) translate(15.6cqw, -1cqw);
-  color: #19150f;
+  transform: translate(25.8cqw, 3cqw) rotate(16deg);
+  color: #17212a;
 }
 .rank {
   display: flex;
   align-items: center;
   flex-direction: column;
   position: absolute;
-  font: 650 6.6cqw/0.97 var(--display);
-  left: 1.8cqw;
-  top: 1.6cqw;
+  left: 7%;
+  top: 5.5%;
+  font: 700 18cqw/0.94 Georgia, "Times New Roman", serif;
 }
 .rank b {
-  font:
-    normal 5.8cqw/0.9 Georgia,
-    serif;
+  font-size: 0.82em;
+  font-weight: 400;
 }
 .rank.bottom {
-  inset: auto 1.8cqw 1.6cqw auto;
+  inset: auto 7% 5.5% auto;
   transform: rotate(180deg);
 }
-.ace img {
-  width: 60%;
-  margin: 23% auto 0;
-}
-/* Each strip holds three square prints. Keep the portraits in the exposed part of the fan. */
+.ace img,
 .court {
   position: absolute;
-  left: 4%;
-  top: 51%;
-  width: 61%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.ace img {
+  width: 70%;
+}
+.court {
+  width: 82%;
   aspect-ratio: 1;
-  transform: translateY(-50%);
   background: url(court-clubs-woodcut.webp) right center/300% auto no-repeat;
   mix-blend-mode: multiply;
 }
 .queen .court {
-  left: 5%;
-  width: 62%;
-  transform: translateY(-50%) scaleX(-1);
   background-image: url(court-hearts-woodcut.webp);
   background-position: center;
 }
