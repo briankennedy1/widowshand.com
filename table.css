@@ -20,12 +20,25 @@
 :root {
   --ink: #031710;
   --paper: #fff4d7;
-  --gold: #ffcd63;
+  --accent: #ffcd63;
   --line: #efc06955;
+  --outline: #e8b952;
+  --hover: #ffce6414;
+  --focus: #48d7de;
   --body: #d8e2d7;
   --display: Fraunces, Georgia, serif;
   --space: clamp(4rem, 7.6vw, 7rem);
   color-scheme: dark;
+}
+.rose {
+  --ink: #0c0509;
+  --paper: #fff1d9;
+  --body: #f3dfe3;
+  --accent: #ff8eac;
+  --outline: #f55881;
+  --hover: #ff467526;
+  --line: #ff779745;
+  --focus: #ffcb78;
 }
 * {
   box-sizing: border-box;
@@ -60,19 +73,19 @@ h2 {
 h1 {
   font-size: clamp(3rem, 5.6vw, 5.4rem);
 }
-em {
-  color: var(--gold);
+.hero em {
+  color: #ff7199;
   font-weight: 470;
 }
 a {
-  color: var(--gold);
+  color: var(--accent);
   text-underline-offset: 0.24em;
 }
 a:hover {
   color: white;
 }
 :focus-visible {
-  outline: 3px solid #48d7de;
+  outline: 3px solid var(--focus);
   outline-offset: 5px;
 }
 button,
@@ -135,7 +148,7 @@ nav a {
   text-decoration: none;
 }
 nav a:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 .outline,
 .gold,
@@ -146,13 +159,13 @@ nav a:hover {
   line-height: 1.15;
 }
 .outline {
-  color: var(--gold);
-  border: 1px solid #e8b952;
+  color: var(--accent);
+  border: 1px solid var(--outline);
   border-radius: 0.55rem;
   padding: 0.84rem 1.45rem;
 }
 .outline:hover {
-  background: #ffce6414;
+  background: var(--hover);
 }
 .gold {
   background: linear-gradient(#ffdf86, #ffc04d);
@@ -161,7 +174,7 @@ nav a:hover {
     inset 0 0 0 4px #ffce65,
     inset 0 0 0 5px #b97719,
     0 3px 0 #9a5e0f,
-    0 9px 28px #00110c38;
+    0 9px 28px #12000766;
   border-radius: 0.7rem;
   color: #211506;
   padding: 1.12rem 2.2rem;
@@ -190,7 +203,7 @@ nav a:hover {
   font-weight: 750;
   letter-spacing: 0.17em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--accent);
   gap: 0.75rem;
   margin-bottom: 1.2rem;
 }
@@ -201,7 +214,7 @@ nav a:hover {
 .label::before {
   width: 0.8rem;
   height: 1rem;
-  background: var(--gold);
+  background: var(--accent);
   clip-path: polygon(
     50% 0,
     64% 37%,
@@ -213,18 +226,35 @@ nav a:hover {
     36% 37%
   );
 }
+.pavilion,
 .woodland {
   position: relative;
   isolation: isolate;
-  background: #03140e url(woodland-woodcut.webp) center bottom/100%
-    min(62.5vw, 1030px) no-repeat;
   overflow: hidden;
 }
+.woodland {
+  background: #03140e url(woodland-woodcut.webp) center bottom/100%
+    min(62.5vw, 1030px) no-repeat;
+}
+.pavilion {
+  background: #1d0613 url(rose-woodcut.webp) center bottom/100%
+    min(62.5vw, 1030px) no-repeat;
+}
+.pavilion::before,
 .woodland::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
+}
+.pavilion::before {
+  background:
+    linear-gradient(var(--ink), transparent 40%),
+    radial-gradient(ellipse 48% 48% at 72% 39%, #bc103870, transparent),
+    radial-gradient(ellipse 25% 27% at 18% 44%, #0d050af5 30%, transparent),
+    radial-gradient(ellipse at 21% 32%, #090207cf, transparent 62%);
+}
+.woodland::before {
   background:
     radial-gradient(ellipse 43% 19% at 15% 49%, #031710d0, transparent),
     linear-gradient(var(--ink), transparent 23%),
@@ -250,8 +280,8 @@ nav a:hover {
   .intro p,
   .join p {
     text-shadow:
-      0 1px 5px #031710,
-      0 1px 12px #031710;
+      0 1px 5px var(--ink),
+      0 1px 12px var(--ink);
   }
 }
 .hero h1 {
@@ -288,6 +318,7 @@ nav a:hover {
 }
 .sparkles {
   position: absolute;
+  inset: 0;
   width: 100%;
   color: #ffd273;
 }
@@ -316,19 +347,15 @@ nav a:hover {
   opacity: 0.58;
 }
 .card.back {
-  background: #084632 url(filigree-deck.png) center/97% 98% no-repeat;
-  transform: rotate(-32deg) translateX(-2.5cqw);
-}
-.king {
-  transform: rotate(-17deg) translate(-1cqw, -1cqw);
-  color: #075233;
+  background: #4c0d30 url(filigree-deck.png) center/97% 98% no-repeat;
+  transform: rotate(-27deg) translateX(-5.5cqw);
 }
 .queen {
-  transform: rotate(3deg) translateY(-1.6cqw);
+  transform: rotate(-7deg) translate(-7.5cqw, -2.5cqw);
   color: #be141e;
 }
 .ace {
-  transform: rotate(23deg) translateX(4.6cqw);
+  transform: rotate(15deg) translate(11.8cqw, -1cqw);
   color: #19150f;
 }
 .rank {
@@ -353,26 +380,16 @@ nav a:hover {
   width: 60%;
   margin: 23% auto 0;
 }
+/* The middle third of the Hearts strip is the complete square Queen print. */
 .court {
   position: absolute;
-  inset: 25% 46% 25% 5%;
+  left: 8%;
+  top: 49%;
+  width: 73%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  background: url(court-hearts-woodcut.webp) center/300% auto no-repeat;
   mix-blend-mode: multiply;
-}
-.court span {
-  display: block;
-  width: 100%;
-  height: 50%;
-  background: url(court-clubs-woodcut.webp) 100% 50%/300% auto no-repeat;
-}
-.queen .court {
-  transform: scaleX(-1);
-}
-.queen .court span {
-  background-image: url(court-hearts-woodcut.webp);
-  background-position: 50%;
-}
-.court span + span {
-  transform: rotate(180deg);
 }
 .boards {
   display: grid;
@@ -407,7 +424,7 @@ nav a:hover {
 }
 .tabs [aria-pressed="true"],
 .tabs button:hover {
-  color: var(--gold);
+  color: var(--accent);
   border-bottom-color: currentColor;
 }
 .game-choice p {
@@ -422,7 +439,7 @@ nav a:hover {
   border-radius: 1.2rem;
   border: 1px solid #d2af6d;
   padding: 0.37rem;
-  background: #142d24;
+  background: #360e21;
 }
 .board img {
   width: 100%;
@@ -434,7 +451,7 @@ nav a:hover {
   text-align: center;
 }
 .collection {
-  background: radial-gradient(ellipse at 50% 70%, #14543c, #052319 85%);
+  background: radial-gradient(ellipse at 50% 70%, #571329, #1b0610 85%);
   padding: var(--space) 0;
   border-block: 1px solid var(--line);
 }
@@ -471,11 +488,11 @@ nav a:hover {
 }
 .portraits button:hover,
 .portraits [aria-pressed="true"] {
-  color: var(--gold);
+  color: var(--accent);
   border-bottom-color: currentColor;
 }
 .portraits [aria-pressed="true"] {
-  filter: drop-shadow(0 0 16px #ffc95d70);
+  filter: drop-shadow(0 0 16px #ff306680);
 }
 .power {
   min-height: 3em;
@@ -484,7 +501,7 @@ nav a:hover {
 .power strong,
 .power span,
 footer i {
-  color: var(--gold);
+  color: var(--accent);
 }
 .power span,
 footer i {
@@ -520,7 +537,7 @@ footer {
   display: block;
   width: 100%;
   background: #e7edeb;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--accent);
   border-radius: 1.25rem;
 }
 .reading {
@@ -603,7 +620,7 @@ footer {
     content: "";
     width: 0.8rem;
     height: 1rem;
-    background: var(--gold);
+    background: var(--accent);
     clip-path: polygon(
       50% 0,
       64% 37%,
@@ -621,6 +638,14 @@ footer {
   .hand {
     width: min(94%, 440px);
     left: 0;
+  }
+  .pavilion {
+    background-size: 100% auto;
+  }
+  .pavilion::before {
+    background:
+      linear-gradient(var(--ink), transparent 58%),
+      radial-gradient(ellipse at 50% 62%, #af0d344d, transparent 56%);
   }
   .woodland {
     background-size: 100% max(375px, 63vw);
@@ -734,7 +759,7 @@ footer {
   white-space: nowrap;
 }
 .trailer-link svg {
-  color: var(--gold);
+  color: var(--accent);
 }
 .trailer {
   width: min(94vw, 1280px, calc((96dvh - 3.5rem) * 16 / 9));
@@ -753,7 +778,7 @@ footer {
   display: none;
 }
 .trailer::backdrop {
-  background: #010a07ed;
+  background: #080106f2;
 }
 html:has(.trailer[open]) {
   overflow: hidden;
@@ -766,7 +791,7 @@ html:has(.trailer[open]) {
   height: 3.25rem;
 }
 .trailer-bar a {
-  color: var(--gold);
+  color: var(--accent);
   font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
@@ -789,7 +814,7 @@ html:has(.trailer[open]) {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #020c08;
+  background: #090306;
 }
 @media (max-width: 430px) {
   .actions {
