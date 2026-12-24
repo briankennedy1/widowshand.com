@@ -68,11 +68,24 @@ const trailerLink = document.querySelector(".trailer-link");
 const trailer = document.querySelector(".trailer");
 const video = trailer.querySelector("video");
 if (trailer.showModal && video.canPlayType("video/mp4")) {
+  // WebKit can skip a media-qualified source while the dialog is hidden.
+  // Add 4K on large screens and keep the H.264 source as a native fallback.
+  const largeDisplay = matchMedia(
+    "(min-width: 1920px), (min-width: 1280px) and (min-resolution: 2dppx)",
+  );
+  const hevc = 'video/mp4; codecs="hvc1.2.4.L153.B0, mp4a.40.2"';
+  const uhd = document.createElement("source");
+  uhd.type = hevc;
+  uhd.src = video.dataset.uhd;
   trailerLink.setAttribute("aria-haspopup", "dialog");
   trailerLink.addEventListener("click", (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     trailer.showModal();
+    if (largeDisplay.matches && video.canPlayType(hevc) && !uhd.isConnected) {
+      video.prepend(uhd);
+      video.load();
+    }
     video.play().catch(() => {
       // Native controls remain available if the device requires another tap.
     });
