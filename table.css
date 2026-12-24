@@ -324,9 +324,9 @@ nav a:hover {
 }
 .card {
   position: absolute;
-  left: 32%;
-  top: 12%;
-  width: 36%;
+  left: 33.5%;
+  top: 13%;
+  width: 33%;
   aspect-ratio: 564/792;
   border-radius: 2.2cqw;
   transform-origin: 50% 113%;
@@ -346,16 +346,16 @@ nav a:hover {
   background: url(paper.svg);
   opacity: 0.58;
 }
-.card.back {
-  background: #4c0d30 url(filigree-deck.png) center/97% 98% no-repeat;
-  transform: rotate(-27deg) translateX(-5.5cqw);
+.king {
+  transform: rotate(-19.5deg) translate(-15.6cqw, -1cqw);
+  color: #075233;
 }
 .queen {
-  transform: rotate(-7deg) translate(-7.5cqw, -2.5cqw);
+  transform: rotate(-1.5deg) translateY(-2cqw);
   color: #be141e;
 }
 .ace {
-  transform: rotate(15deg) translate(11.8cqw, -1cqw);
+  transform: rotate(16.5deg) translate(15.6cqw, -1cqw);
   color: #19150f;
 }
 .rank {
@@ -380,16 +380,23 @@ nav a:hover {
   width: 60%;
   margin: 23% auto 0;
 }
-/* The middle third of the Hearts strip is the complete square Queen print. */
+/* Each strip holds three square prints. Keep the portraits in the exposed part of the fan. */
 .court {
   position: absolute;
-  left: 8%;
-  top: 49%;
-  width: 73%;
+  left: 4%;
+  top: 51%;
+  width: 61%;
   aspect-ratio: 1;
   transform: translateY(-50%);
-  background: url(court-hearts-woodcut.webp) center/300% auto no-repeat;
+  background: url(court-clubs-woodcut.webp) right center/300% auto no-repeat;
   mix-blend-mode: multiply;
+}
+.queen .court {
+  left: 5%;
+  width: 62%;
+  transform: translateY(-50%) scaleX(-1);
+  background-image: url(court-hearts-woodcut.webp);
+  background-position: center;
 }
 .boards {
   display: grid;
